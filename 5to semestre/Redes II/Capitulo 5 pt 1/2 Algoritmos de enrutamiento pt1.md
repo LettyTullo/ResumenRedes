@@ -133,3 +133,4 @@ Los principales mecanismos de solución mencionados en las fuentes son los sigui
 
 Es importante notar que, a pesar de estos mecanismos, estos no siempre funcionan perfectamente en la práctica, ya que el problema fundamental persiste: cuando un enrutador recibe una ruta de un vecino, no tiene forma de saber con certeza si él mismo forma parte de ese camino anunciado.
  [[3 Algoritmos de enrutamiento pt2]]
+ 
