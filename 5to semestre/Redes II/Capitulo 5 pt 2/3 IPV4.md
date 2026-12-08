@@ -83,10 +83,9 @@ El objetivo fundamental de CIDR es frenar el crecimiento explosivo de las **tabl
 
 - Para lograrlo, utiliza la **agregación de rutas**, que permite juntar múltiples prefijos IP pequeños en uno solo más grande (a veces llamado **superred**).
 - De esta forma, un router distante solo necesita una entrada en su tabla para representar a miles de hosts o redes pequeñas.
-# 2. Funcionamiento y Notación
+# 2. Funcionamiento 
 
 A diferencia del direccionamiento por clases antiguo (donde los bloques eran fijos como Clase A, B o C), CIDR permite que los prefijos tengan cualquier longitud.
-- **Notación:** Se escribe como una dirección IP seguida de una barra y el número de bits de la red (ejemplo: `194.24.0.0/21`).
 - **Flexibilidad:** Permite que un bloque de direcciones se divida o combine de forma mucho más eficiente, adaptándose a las necesidades reales de cada organización.
 # 3. Regla del Prefijo más Largo Coincidente
 
@@ -110,12 +109,9 @@ El **direccionamiento por clase** (_classful addressing_) fue el diseño origina
 # 2. Uso de Direcciones 
 - **Direccionamiento por clases:** Sufría por ser muy rígido: la Clase A era demasiado grande (16 millones de hosts), la Clase C demasiado pequeña (256 hosts) y la Clase B era el "término medio" tan solicitado que se agotó rápidamente.
 - **CIDR:** Resolvió esto permitiendo la creación de **subredes** (dividir bloques) y **superredes** (combinar bloques), optimizando el uso del escaso espacio de direcciones IPv4.
-
 # 3. Mecánica de Reenvío en los Routers
-
 - **Direccionamiento por clases:** El reenvío era muy simple; el router solo miraba los primeros bits de la dirección para saber automáticamente cuántos bits correspondían a la red y buscaba en una tabla fija.
 - **CIDR:** El reenvío es más complejo porque ya no hay clases fijas. El router debe utilizar la regla del **prefijo más largo coincidente** (_longest matching prefix_), buscando en su tabla la entrada que tenga la máscara más específica para el destino.
-
 # 4. Escalabilidad y Tablas de Enrutamiento
 
 - **Direccionamiento por clases:** Las tablas de enrutamiento globales estaban "explotando" porque cada red individual necesitaba su propia entrada.
