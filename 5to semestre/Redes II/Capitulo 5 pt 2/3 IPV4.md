@@ -56,10 +56,7 @@ Dentro de un bloque de direcciones, existen valores con funciones específicas:
 >[!amarillo] Maximo numero de hosts en un bloque (red o subred)
 >$$Host = 2^k- 2$$
 k =( 32 - prefijo)
-- **Direcciones Especiales:**
-    - **0.0.0.0:** Utilizada por los hosts durante el proceso de arranque.
-    - **127.x.x.x (Loopback):** Reservada para pruebas internas del propio host; los paquetes enviados aquí nunca salen al cable físico.
-    - **Direcciones Privadas:** Rangos (como `10.0.0.0/8` hasta `10.255.255.255/8` , `172.16.0.0/12` hasta `172.31.255.255/12`o `192.168.0.0/16` hasta `192.168.255.255/16`) reservados para redes locales que no son visibles directamente en Internet y requieren **NAT** para navegar.
+
 ## Subnetting (Division en Subredes)
 La **división en subredes** es una técnica que permite fragmentar un bloque de direcciones IP grande en varias redes más pequeñas e independientes para uso interno, mientras que para el resto de Internet siguen pareciendo una única red.
 
@@ -112,10 +109,6 @@ El **direccionamiento por clase** (_classful addressing_) fue el diseño origina
 # 3. Mecánica de Reenvío en los Routers
 - **Direccionamiento por clases:** El reenvío era muy simple; el router solo miraba los primeros bits de la dirección para saber automáticamente cuántos bits correspondían a la red y buscaba en una tabla fija.
 - **CIDR:** El reenvío es más complejo porque ya no hay clases fijas. El router debe utilizar la regla del **prefijo más largo coincidente** (_longest matching prefix_), buscando en su tabla la entrada que tenga la máscara más específica para el destino.
-# 4. Escalabilidad y Tablas de Enrutamiento
-
-- **Direccionamiento por clases:** Las tablas de enrutamiento globales estaban "explotando" porque cada red individual necesitaba su propia entrada.
-- **CIDR:** Introdujo la **agregación de rutas**. Esto permite que un router anuncie un solo prefijo grande (ej. un `/19`) que represente a miles de redes pequeñas internas, reduciendo drásticamente el tamaño de las tablas de rutas en el núcleo de Internet.
 ## NAT 
 **NAT (Network Address Translation)**, o Traducción de Direcciones de Red, es una tecnología que permite el intercambio de direcciones IP y/o puertos en los paquetes que entran y salen de una red.
 
