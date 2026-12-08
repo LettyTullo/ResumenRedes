@@ -123,9 +123,9 @@ NAT opera generalmente en un dispositivo de interconexión (como un router o cor
 > - **Hacia dentro:** Cuando llega una respuesta desde Internet, el dispositivo NAT debe identificar a qué host de la red interna corresponde ese tráfico para realizar la traducción inversa.
 
 Para que esto funcione internamente, se utilizan rangos de **direcciones privadas** que no son válidas en la Internet pública:
-- `10.0.0.0` a `10.255.255.255`
-- `172.16.0.0` a `172.31.255.255`
-- `192.168.0.0` a `192.168.255.255`
+- `10.0.0.0` a `10.255.255.255`/8
+- `172.16.0.0` a `172.31.255.255`/12
+- `192.168.0.0` a `192.168.255.255`/16
 # Tipos de NAT
 
 >[!tip] Existen tres tipos de NAT
@@ -137,10 +137,10 @@ Para que esto funcione internamente, se utilizan rangos de **direcciones privada
 
 A pesar de su utilidad, NAT presenta varias desventajas técnicas señaladas por los puristas de redes:
 
-- **Viola el modelo arquitectónico de IP:** Rompe la premisa de que cada dirección IP identifica de forma única a una sola máquina en el mundo.
-- **Rompe la conectividad extremo a extremo:** Dificulta que un host externo inicie una conexión con uno interno si este no ha enviado un paquete primero (problema para servidores domésticos o juegos).
+- **Viola el modelo arquitectónico de IP
+- Cambia la internet a "orientada a la conexion"
 - **Viola la estratificación de protocolos:** Un dispositivo de capa de red (Capa 3) debe "espiar" y modificar campos de la capa de transporte (Capa 4), como los puertos.
-- **Problemas con aplicaciones específicas:** Algunas aplicaciones como **FTP** insertan direcciones IP dentro del cuerpo del mensaje, lo que requiere que NAT sea "parcheado" para cada aplicación que no sea transparente al protocolo.
+- Algunas aplicaciones insertan direcciones IP en el cuerpo del texto
 - El internet no se exige el uso de TCP o UDP
 - Restriccion del numero de asignaciones a una sola direccion IP
 ## Estructura de los routers
