@@ -3,7 +3,7 @@ El **enrutamiento por estado de enlace** es un algoritmo de enrutamiento dinámi
 Para que este algoritmo funcione, cada enrutador debe ejecutar los siguientes **cinco pasos**:
 
 1. **Conocer a los vecinos:** Al arrancar, el router envía un paquete especial **HELLO** por sus enlaces punto a punto; los routers en el otro extremo responden con su identidad para establecer quiénes son sus vecinos directos.
-2. **Fijar los costes de enlace:** Se establece una métrica de distancia o costo para cada vecino. Comúnmente, este costo es inversamente proporcional al ancho de banda (por ejemplo, Ethernet de 1 Gbps tiene costo 1 y 100 Mbps tiene costo 10) o se basa en el retardo medido con paquetes ECHO.
+2. **Fijar los costes de enlace:** Se establece una métrica de distancia o costo para cada vecino. 
 3. **Crear paquetes de estado de enlace (LSP):** El router construye un paquete que contiene su identidad, un número de secuencia, una "edad" y una lista de todos sus vecinos con sus respectivos costos.
 ![[Pasted image 20260815165750.png|408]]
 >[!info] Notas
