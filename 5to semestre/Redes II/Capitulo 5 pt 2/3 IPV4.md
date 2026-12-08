@@ -18,7 +18,17 @@ La cabecera tiene una **parte fija de 20 bytes** y una parte opcional de longitu
 >- **Protocolo (8 bits):** Indica a qué proceso de la capa de transporte (como **TCP** o **UDP**) debe entregarse el paquete en el destino.
 >- **Suma de Comprobación (Checksum) (16 bits):** Verifica la integridad de la cabecera.
 >- **Direcciones de Origen y Destino (32 bits cada una):** Indican las direcciones IP de las interfaces de red del emisor y receptor.
->- **Opciones (Variable):** Diseñado para permitir pruebas, seguridad o enrutamiento específico, aunque hoy en día muchos routers las ignoran.
+>- **Opciones (Variable):** Es de longitud variable y todas empiezan con codigo de 1 byte (tipo de opcion)
+
+#### Las 5 Opciones Principales de IPv4
+
+| Opción                                                           | Descripción                                                                                                                                                              |
+| :--------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`Security` (Seguridad)**                                       | En teoría, para evitar rutear el paquete por algunos paises.                                                                                                             |
+| **`Strict source routing` (Enrutamiento estricto de la fuente)** | Proporciona la **ruta completa exacta** que debe seguir el paquete como una secuencia explícita de direcciones IP.                                                       |
+| **`Loose source routing` (Enrutamiento flexible de la fuente)**  | Define una **lista de enrutadores obligatorios** que el paquete debe visitar en el orden especificado, pero permitiendo atravesar otros routers intermedios entre ellos. |
+| **`Record route` (Grabar ruta)**                                 | Instruye a cada enrutador que procesa el paquete a **añadir su dirección IP de 32 bits** en el campo de opciones.                                                        |
+| **`Timestamp` (Marca de tiempo)**                                | Funciona de manera similar a _Record route_, pero cada enrutador adjunta tanto **su dirección IP de 32 bits como una marca de tiempo de 32 bits**.                       |
 
 ## Direccionamiento IPv4
 Una dirección IPv4 es una etiqueta lógica de **32 bits** que define la conexión de un dispositivo a una red (un router, un servidor u host).
