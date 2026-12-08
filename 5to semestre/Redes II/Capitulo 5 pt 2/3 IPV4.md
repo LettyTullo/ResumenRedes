@@ -149,10 +149,9 @@ La estructura de un router es fundamentalmente **similar a la de una computadora
 
 >[!warning] Un router utiliza diferentes tipos de memoria para gestionar su funcionamiento y almacenamiento:
 >- **Memoria de Trabajo o RAM:** Es volátil y se encarga de guardar la **tabla de enrutamiento**, la configuración actual en ejecución (_running configuration_), las colas de paquetes en espera y el sistema operativo mientras el equipo está encendido.
->- **NVRAM (Non-volatile RAM):** Almacena la **configuración de inicio** (_start-up configuration_), la cual se carga en la memoria RAM cada vez que el equipo arranca. Generalmente una memoria flash de poca capacidad.
+>- **NVRAM (Non-volatile RAM):** Almacena la **configuración de inicio** (_start-up configuration_), la cual se carga en la memoria RAM cada vez que el equipo arranca. 
 >- **Memoria Flash:** Es una memoria no volátil de mayor capacidad que guarda la **imagen del Sistema Operativo (IOS)**. Puede retener varias versiones del software.
 >- **Memoria ROM:** Contiene el programa de arranque o **bootstrap**, el software básico de inicio, pruebas de diagnóstico de hardware y rutinas de recuperación.
-
 # Interfaces y Puertos
 Los routers poseen diversos puntos de conexión física para interactuar con distintas tecnologías de red:
 
