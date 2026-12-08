@@ -78,11 +78,14 @@ Para abordar estos retos, se divide el trabajo de enrutamiento en dos jerarquía
 # C. Fragmentacion de paquetes 
 Cada red física en el camino de un paquete tiene una **Unidad de Transmisión Máxima (MTU)**, que es el tamaño máximo de paquete que puede transportar. 
 
->[!info] Los límites de la MTU se deben a factores como:
+>[!info] Causas de la definicion MTU
 >1. **Hardware:** Límites físicos del medio (por ejemplo, Ethernet soporta un máximo de 1500 bytes y el estándar inalámbrico 802.11 soporta hasta 2272 bytes).
 >2. **Sistemas Operativos:** Tamaño de los búferes internos (frecuentemente múltiplos de 512 bytes).
 >3. **Protocolos:** El número de bits dedicados en la cabecera para especificar el campo de longitud del paquete.
 >4. **Estándares internacionales** o el deseo de **reducir retransmisiones** causadas por errores (un paquete más pequeño tiene menos probabilidad de corromperse).
+>5. Control de errores
+>6. Ocupacion del canal por mucho tiempo
+
 
 Cuando un paquete grande (por ejemplo, uno de 2272 bytes originado en una red Wi-Fi) tiene que cruzar una red con una MTU más pequeña (como Ethernet, con 1500 bytes), se produce un cuello de botella. La única opción para no descartar el paquete es **fragmentarlo** en trozos más pequeños.
 # Fragmentación Transparente vs. No Transparente
