@@ -72,8 +72,10 @@ Aunque opera en la capa de red (Capa 3), el protocolo ICMP no envía sus mensaje
 Existen diversos tipos de mensajes definidos para diferentes diagnósticos y situaciones de error:
 1. **Destino inalcanzable (Destination Unreachable):** Se genera cuando un paquete no puede ser entregado. Puede ser enviado por un router que no localiza el destino o por el propio host de destino si el protocolo de usuario no está disponible. También ocurre si un router necesita fragmentar un paquete pero el bit **DF (Don't Fragment)** está activado.
 2. **Tiempo excedido (Time Exceeded):** Se envía cuando un paquete es descartado porque su campo **TTL (Time to Live)** ha llegado a cero. Esto suele indicar que el paquete está atrapado en un bucle de enrutamiento o que el valor inicial del TTL era demasiado bajo.
-3. **Redirección (Redirect):** Un router utiliza este mensaje para informar a un host que existe una **ruta mejor** o más corta para llegar a un destino específico, enseñándole así sobre la "geografía" de la red.
-4. **Eco y Respuesta a Eco (Echo Request/Reply):** Se utilizan para comprobar si una máquina está activa y es alcanzable en la red.
+3. Problema de parametros: Campo de cabecera no valido
+4. **Redirección (Redirect):** Un router utiliza este mensaje para informar a un host que existe una **ruta mejor** o más corta para llegar a un destino específico, enseñándole así sobre la "geografía" de la red.
+5. **Eco y Respuesta a Eco (Echo Request/Reply):** Se utilizan para comprobar si una máquina está activa y es alcanzable en la red.
+6. Timestamp solicitud/respuesta: Igual q
 
 # Herramientas Basadas en ICMP
 
