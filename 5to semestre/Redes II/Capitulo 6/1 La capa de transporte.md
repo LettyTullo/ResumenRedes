@@ -43,7 +43,7 @@ Este modelo teórico ilustra cómo interactúan un cliente y un servidor a trav�
 En la práctica, las aplicaciones de Internet que corren sobre TCP/IP no utilizan el modelo simple anterior, sino la **API de Sockets de Berkeley** (estandarizada para UNIX en 1983). Las primitivas que un programador utiliza para la gestión de conexiones TCP son las siguientes:
 
 ##### A. Primitivas para la Inicialización (Servidor y Cliente)
-- **SOCKET:** Crea un nuevo punto terminal (endpoint) de comunicación. Reserva espacio en las tablas de la entidad de transporte y devuelve un descriptor de archivo (similar a abrir un archivo en disco). En este punto, el socket aún no tiene una dirección asociada.
+- **SOCKET:** Crea un nuevo punto terminal (endpoint) de comunicación. Reserva espacio en las tablas de la entidad de transporte y devuelve un descriptor de archivo. En este punto, el socket aún no tiene una dirección asociada.
 - **BIND (Exclusivo del Servidor):** Asocia una dirección de red local (IP y número de puerto o TSAP) al socket creado. Esto permite que los clientes remotos sepan exactamente a dónde dirigir sus solicitudes de conexión. El cliente no suele requerir `BIND` porque su puerto local se asigna dinámicamente.
 ##### B. Primitivas para el Establecimiento de Conexiones
 - **LISTEN (Servidor):** A diferencia de la llamada teórica, en los sockets **LISTEN** no es bloqueante. Su función es anunciar de forma pasiva que el servidor está dispuesto a recibir conexiones y define el tamaño máximo de la cola para almacenar solicitudes que lleguen simultáneamente.
