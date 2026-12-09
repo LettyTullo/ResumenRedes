@@ -1,7 +1,6 @@
 ## MPLS
 **MPLS** (siglas de _**MultiProtocol Label Switching**_ o **Conmutación Multiprotocolo de Etiquetas**) es una tecnología de red orientada a la conexión utilizada principalmente por los proveedores de servicios de Internet (ISP) para transportar y gestionar el tráfico a través de sus redes troncales.
-
-Aunque funciona por encima de la capa de enlace y por debajo de la capa de red (conociéndose informalmente como un protocolo de **Capa 2.5**), se caracteriza por envolver los paquetes IP dentro de una cabecera de etiquetas para acelerar y flexibilizar el reenvío de datos.
+se caracteriza por envolver los paquetes IP dentro de una cabecera de etiquetas para acelerar y flexibilizar el reenvío de datos.
 # Principio de Funcionamiento: Conmutación vs. Reenvío
 En el enrutamiento IP tradicional, los routers realizan un "reenvío" (_forwarding_), lo que implica buscar en una tabla la coincidencia de prefijo más largo para la dirección IP de destino de cada paquete. Este es un proceso de búsqueda que puede ser lento en redes de alta velocidad.
 
