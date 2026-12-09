@@ -16,22 +16,11 @@ A menudo surge la duda: si la capa de red ya se encarga de llevar paquetes de un
 Para facilitar la programación de aplicaciones robustas, la capa de transporte proporciona una serie de servicios y abstracciones esenciales:
 #### A. Tipos de Servicio: Orientado y No Orientado a la Conexión
 
-- **Servicio Orientado a la Conexión (ej. TCP):** Está diseñado para modelar una "conexión perfecta". Oculta las pérdidas y retrasos de la red para ofrecer a la aplicación la abstracción de una **tubería de bits fiable al 100%**, donde los datos introducidos en un extremo salen exactamente en el mismo orden e íntegros en el otro extremo. Sigue tres fases estrictas: establecimiento, transferencia de datos y liberación de la conexión.
-- **Servicio Sin Conexión (ej. UDP):** No realiza configuraciones previas. Simplemente encapsula los paquetes IP añadiendo una pequeña cabecera para entregar datagramas de manera rápida, útil en aplicaciones cliente-servidor sencillas (como búsquedas DNS) o transmisiones multimedia en tiempo real donde un pequeño porcentaje de pérdida de paquetes es tolerable frente al costo de retardo de las retransmisiones.
-#### B. Direccionamiento (TSAPs / Puertos)
-Dado que un ordenador suele poseer una única dirección de red (NSAP o dirección IP), la capa de transporte introduce los **TSAP (Transport Service Access Points)**, conocidos en la práctica como **números de puerto**. Estos puertos permiten multiplexar la red para que múltiples procesos y aplicaciones en ejecución dentro de la misma máquina puedan enviar y recibir tráfico simultáneamente de forma diferenciada.
-#### C. Control de Errores y Confiabilidad Mejorada
-
-A diferencia del control de errores de la capa de enlace (que solo protege un tramo físico de cable), la capa de transporte realiza una **comprobación de integridad de extremo a extremo** para proteger todo el camino recorrido. Si un paquete se corrompe dentro de la memoria de un router intermedio, las capas físicas no lo notarán, pero la capa de transporte detectará el fallo mediante sumas de comprobación (_checksum_) y solicitará la retransmisión (ARQ) de manera automática.
-#### D. Control de Flujo y Buffers
-
-La capa de transporte evita que un emisor rápido sature a un receptor lento que carece de memoria temporal para procesar los datos. Para ello, utiliza mecanismos de **ventanas deslizantes dinámicas**, donde el receptor avisa activamente al emisor de cuántos bytes tiene de espacio en sus búferes (_buffers_) para recibir más información antes de verse obligado a pausar la transmisión.
-#### E. Control de Congestión
-Dado que los routers intermedios de la red pueden congestionarse si reciben demasiados paquetes con excesiva rapidez, la capa de transporte asume la responsabilidad de **regular el ritmo al que inyecta datos a la red**. Analizando pérdidas implícitas o marcas de notificación de los routers (ECN), disminuye temporalmente su velocidad de envío para prevenir un colapso generalizado de la red.
+- **Servicio Orientado a la Conexión (ej. TCP):** Ofrece a la aplicacion una entrega de bits fiable, donde los datos introducidos en un extremo salen exactamente en el mismo orden e íntegros en el otro extremo. Sigue tres fases estrictas: establecimiento, transferencia de datos y liberación de la conexión.
+- **Servicio Sin Conexión (ej. UDP):** No realiza configuraciones previas. Simplemente encapsula los paquetes IP añadiendo una pequeña cabecera para entregar datagramas de manera rápida, útil en aplicaciones cliente-servidor sencillas (como búsquedas DNS) o transmisiones multimedia en tiempo real 
 ## Primitivas de servicios
 Las **primitivas de servicio de la capa de transporte** son las llamadas a procedimientos o funciones de software que permiten a los programas de aplicación (procesos de usuario) interactuar con la entidad de transporte para establecer comunicación a través de la red.
-
-A diferencia de las primitivas de la capa de red, que modelan una transmisión con todas sus imperfecciones, las primitivas de transporte orientadas a la conexión tienen como objetivo fundamental **ocultar los errores de la red** y proporcionar a los programadores la abstracción de una **conexión perfecta, fiable y fácil de usar**.
+Las primitivas de transporte orientadas a la conexión tienen como objetivo fundamental **ocultar los errores de la red** y proporcionar a los programadores la abstracción de una **conexión perfecta, fiable y fácil de usar**.
 #### 1. Primitivas de un Servicio de Transporte Simple
 Este modelo teórico ilustra cómo interactúan un cliente y un servidor a través de 5 primitivas básicas:
 
