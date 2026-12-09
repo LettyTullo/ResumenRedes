@@ -39,7 +39,7 @@ Para acelerar el procesamiento de paquetes, IPv6 eliminó varios campos de la ca
 Para mantener la eficiencia de la cabecera fija, las características que solo se requieren ocasionalmente se agregaron en cabeceras de extensión opcionales. Estas se colocan directamente después de la cabecera fija en el orden sugerido de transmisión. Existen 6 tipos principales:
 ![[Pasted image 20260830171232.png|494]]
 
-1. **Opciones salto a salto (_Hop-by-hop options_):** Información miscelánea que deben examinar de forma obligatoria todos los routers de la ruta. Su aplicación principal es el soporte de **jumbogramas** (paquetes con cargas útiles que superan los 64 KB para aplicaciones de supercomputación), configurando el campo de longitud de carga útil fija a 0.
+1. **Opciones salto a salto (_Hop-by-hop options_):** Información que deben examinar de forma obligatoria todos los routers de la ruta. Su aplicación principal es el soporte de **jumbogramas** (paquetes con cargas útiles que superan los 64 KB para aplicaciones de supercomputación), configurando el campo de longitud de carga útil fija a 0.
 2. **Opciones de destino (_Destination options_):** Contiene campos que solo deben ser procesados e interpretados por el host de destino final.
 3. **Enrutamiento (_Routing_):** Almacena una lista de enrutadores específicos que el paquete debe visitar en orden en su camino al destino (similar al enrutamiento suelto de origen de IPv4).
 4. **Fragmentación (_Fragmentation_):** Contiene la información de desplazamiento, el identificador de datagrama y el bit de finalización necesarios para que el destino final reensamble el paquete si el host emisor tuvo que fragmentarlo debido al Path MTU.
