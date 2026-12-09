@@ -71,18 +71,20 @@ Aunque opera en la capa de red (Capa 3), el protocolo ICMP no envía sus mensaje
 
 Existen diversos tipos de mensajes definidos para diferentes diagnósticos y situaciones de error:
 1. **Destino inalcanzable (Destination Unreachable):** Se genera cuando un paquete no puede ser entregado. Puede ser enviado por un router que no localiza el destino o por el propio host de destino si el protocolo de usuario no está disponible. También ocurre si un router necesita fragmentar un paquete pero el bit **DF (Don't Fragment)** está activado.
-2. **Tiempo excedido (Time Exceeded):** Se envía cuando un paquete es descartado porque su campo **TTL (Time to Live)** ha llegado a cero. Esto suele indicar que el paquete está atrapado en un bucle de enrutamiento o que el valor inicial del TTL era demasiado bajo.
+2. **Tiempo excedido (Time Exceeded):** Se envía cuando un paquete es descartado porque su campo **TTL (Time to Live)** ha llegado a cero.
 3. Problema de parametros: Campo de cabecera no valido
-4. **Redirección (Redirect):** Un router utiliza este mensaje para informar a un host que existe una **ruta mejor** o más corta para llegar a un destino específico, enseñándole así sobre la "geografía" de la red.
-5. **Eco y Respuesta a Eco (Echo Request/Reply):** Se utilizan para comprobar si una máquina está activa y es alcanzable en la red.
-6. Timestamp solicitud/respuesta: Igual q
+4. Fuente de enfriamiento: Paquete de estrangulamiento
+5. **Redirección (Redirect):** Un router utiliza este mensaje para informar a un host que existe una **ruta mejor** o más corta para llegar a un destino específico, enseñándole así sobre la "geografía" de la red.
+6. **Eco y Respuesta a Eco (Echo Request/Reply):** Se utilizan para comprobar si una máquina está activa y es alcanzable en la red.
+7. Timestamp solicitud/respuesta: Igual que eco, pero con marca de tiempo
+8. Publicidad/solicitud de routers: Encontrar un router cercano
 
 # Herramientas Basadas en ICMP
 
 ICMP es la base técnica de dos de las herramientas de diagnóstico más utilizadas en redes:
 
 - **Comando "ping":** Utiliza los mensajes **Echo Request** y **Echo Reply**. El emisor envía un "eco" y el receptor está obligado a devolverlo, confirmando que la comunicación entre ambos es posible.
-- **Comando "traceroute" (o tracert):** Utiliza de forma ingeniosa el mensaje de **Tiempo excedido**. Envía una serie de paquetes con el TTL empezando en 1 y aumentando de uno en uno en cada intento. Cada router en el camino descarta el paquete cuando el TTL llega a cero y devuelve un mensaje ICMP de error, permitiendo al emisor identificar cada salto en la ruta hasta el destino final.
+- **Comando "traceroute" (o tracert):** Utiliza de forma ingeniosa el mensaje de **Tiempo excedido**. Envía una serie de paquetes con el TTL empezando en 1 y aumentando de uno en uno en cada intento. 
 ## Protocolo ARP (Address Resolution Protocol)
 El protocolo **ARP (Address Resolution Protocol)** es un mecanismo fundamental de la capa de red que se encarga de **mapear(resolucion) direcciones lógicas (IP) a direcciones físicas (MAC)** dentro de una red de área local.
 # ¿Por qué es necesario el ARP?
