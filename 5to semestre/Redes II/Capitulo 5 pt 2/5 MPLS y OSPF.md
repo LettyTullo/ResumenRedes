@@ -88,7 +88,6 @@ Cuando un router BGP conoce múltiples rutas alternativas hacia un mismo prefijo
 2. **Longitud de la ruta AS (_AS Path_ más corto):** En caso de empate, se prefiere la ruta que cruce el menor número de Sistemas Autónomos.
 3. **Origen de la ruta (eBGP sobre iBGP):** Se prefieren las rutas aprendidas externamente a través de eBGP que las aprendidas internamente por iBGP (lo que acelera la salida del tráfico del propio dominio).
 4. **Atributo MED (_Multi-Exit Discriminator_):** Para rutas del mismo AS vecino, se prefiere la que tenga el menor valor de MED.
-5. **Costo IGP más corto (Ruta de la "Papa Caliente"):** Se elige el punto de salida físicamente más cercano según el protocolo de enrutamiento interno (IGP) para deshacerse del paquete lo antes posible y evitar consumir recursos internos del AS. Esto suele generar que las rutas de ida y vuelta en Internet sean asimétricas.
-	
+5. **Costo IGP más corto (Ruta de la "Papa Caliente"):** Se elige el punto de salida físicamente más cercano según el protocolo de enrutamiento interno (IGP) para deshacerse del paquete lo antes posible y evitar consumir recursos internos del AS. 
 
 [[6 Multidifusion en Internet]]
