@@ -47,13 +47,13 @@ Para mantener la eficiencia de la cabecera fija, las características que solo s
 6. **Carga útil de seguridad cifrada (_Encrypted security payload_):** Permite encriptar el contenido del paquete de manera que solo el receptor autorizado pueda descifrarlo y leerlo.
 # Prefijos en IPV6
 **Global Unicast Address (GUA):** Direcciones unicast enrutables en la Internet: 2000::/3
-**Unique Local (ULA)** Direcciones no enrutables equivalentes a lasdirecciones privadas IPv4: fc00::/7 (en la práctica fd00::/8)
+**Unique Local (ULA)** Direcciones no enrutables equivalentes a las direcciones privadas IPv4: fc00::/7 (en la práctica fd00::/8)
 **Enlace local:** Se generan automáticamente en las interfaces, no se reenvían: fe80::/10
 **Tamaños comunes de prefijos:**
-- /64: Estandar para LANs, para el funcionamiento correcto de protocolos SLAAC y NDC. Cada subred tiene $2^(64)$ direcciones
+- /64: Estandar para LANs, para el funcionamiento correcto de protocolos SLAAC y NDP. Cada subred tiene $2^(64)$ direcciones
 • /48: Sitios grandes u organizaciones
 • /56: Tamaño recomendado para abonados residenciales o redes pequeñas
-##### SLAAC (Configuración automática de direcciones sinestado): 
+##### SLAAC (Configuración automática de direcciones sin estado): 
 Este mecanismo permite que un dispositivo se conecte a una red y autogenere su propia dirección IPv6 sin necesidad de un servidor DHCP. Para hacerlo, toma el prefijo /64 que le asigna el router y le añade sus propios 64 bits de Identificador de Interfaz (basados en su dirección MAC o en algoritmos de privacidad). Si el prefijo no fuera /64, SLAAC simplemente no funciona.
 ##### Descubrimiento de Vecinos (NDP): 
 El protocolo que sustituye a ARP en IPv6 se apoya en la estructura rígida de /64 para gestionar de forma óptima la resolución de direcciones y la detección de IPs duplicadas en el segmento local.
