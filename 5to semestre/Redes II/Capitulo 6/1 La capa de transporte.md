@@ -1,8 +1,6 @@
 La capa de transporte es el nivel encargado de realizar el **transporte de datos de extremo a extremo** (es decir, **de proceso a proceso**) desde una máquina de origen a una máquina de destino. Su función principal es tomar los datos de la capa de aplicación, dividirlos en unidades más pequeñas llamadas **segmentos** y entregarlos de manera eficiente al receptor.
 #### La entidad de transporte
-
 El trabajo físico y lógico de esta capa es gestionado por la **entidad de transporte**. Este componente de software o hardware puede residir en diversos puntos del sistema:
-
 - En el núcleo (_kernel_) del sistema operativo.
 - Como parte de una biblioteca de enlace de la aplicación de red.
 - En un proceso de usuario independiente.
@@ -30,12 +28,10 @@ A diferencia del control de errores de la capa de enlace (que solo protege un tr
 La capa de transporte evita que un emisor rápido sature a un receptor lento que carece de memoria temporal para procesar los datos. Para ello, utiliza mecanismos de **ventanas deslizantes dinámicas**, donde el receptor avisa activamente al emisor de cuántos bytes tiene de espacio en sus búferes (_buffers_) para recibir más información antes de verse obligado a pausar la transmisión.
 #### E. Control de Congestión
 Dado que los routers intermedios de la red pueden congestionarse si reciben demasiados paquetes con excesiva rapidez, la capa de transporte asume la responsabilidad de **regular el ritmo al que inyecta datos a la red**. Analizando pérdidas implícitas o marcas de notificación de los routers (ECN), disminuye temporalmente su velocidad de envío para prevenir un colapso generalizado de la red.
-
 ## Primitivas de servicios
 Las **primitivas de servicio de la capa de transporte** son las llamadas a procedimientos o funciones de software que permiten a los programas de aplicación (procesos de usuario) interactuar con la entidad de transporte para establecer comunicación a través de la red.
 
 A diferencia de las primitivas de la capa de red, que modelan una transmisión con todas sus imperfecciones, las primitivas de transporte orientadas a la conexión tienen como objetivo fundamental **ocultar los errores de la red** y proporcionar a los programadores la abstracción de una **conexión perfecta, fiable y fácil de usar**.
-
 #### 1. Primitivas de un Servicio de Transporte Simple
 Este modelo teórico ilustra cómo interactúan un cliente y un servidor a través de 5 primitivas básicas:
 

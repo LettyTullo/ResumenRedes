@@ -37,12 +37,9 @@ Dado que la teoría demuestra que no hay solución perfecta, la ingeniería de r
 ##### El cierre abrupto con RST (Reset)
 En lugar de pasar por este intercambio lento de mensajes de FIN y ACK, algunos servidores (especialmente los **servidores web HTTP**) optan por un **cierre abrupto** utilizando un segmento con el bit **RST (Reset)** activado.
 El bit RST es un mensaje especial diseñado originalmente para restablecer de forma inmediata una conexión que se ha vuelto confusa o que ha sufrido un error grave (como la caída de un host). Sin embargo, se le da un uso estratégico para cerrar conexiones normales de forma más rápida.
-
 #### E. Control de Errores y Flujo
-
 # 1. Control de Errores
 El **control de errores** busca garantizar que los datos se entreguen al proceso receptor con total fiabilidad, libres de corrupción, en orden y sin duplicados.
-
 - **Suma de comprobación de extremo a extremo (_End-to-End Checksum_):** En la capa de enlace, la detección de errores sólo protege la trama durante su trayecto por un único cable o enlace físico entre dos routers adyacentes. En cambio, en la capa de transporte la verificación es de **extremo a extremo** (_end-to-end_), protegiendo al segmento a lo largo de toda la ruta por la red.
 - **El argumento de extremo a extremo (_End-to-End Argument_):** Propuesto por Saltzer et al., este principio demuestra que el control de errores en cada enlace individual no es suficiente, ya que los paquetes pueden corromperse internamente dentro de la memoria RAM o las tablas de un enrutador intermedio. Aunque la capa de enlace de cada tramo no detecte fallos, la suma de comprobación de la capa de transporte en el receptor sí los identificará y solicitará la retransmisión.
 - **Mecanismos ARQ (_Automatic Repeat reQuest_):** Para corregir pérdidas o segmentos dañados, la entidad de transporte emisora mantiene un temporizador por segmento. Si el acuse de recibo (**ACK**) no llega antes de que el temporizador venza, el segmento se retransmite automáticamente.
