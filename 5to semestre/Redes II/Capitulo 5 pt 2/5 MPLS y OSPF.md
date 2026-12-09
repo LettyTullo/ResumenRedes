@@ -89,10 +89,6 @@ Cuando un router BGP conoce múltiples rutas alternativas hacia un mismo prefijo
 3. **Origen de la ruta (eBGP sobre iBGP):** Se prefieren las rutas aprendidas externamente a través de eBGP que las aprendidas internamente por iBGP (lo que acelera la salida del tráfico del propio dominio).
 4. **Atributo MED (_Multi-Exit Discriminator_):** Para rutas del mismo AS vecino, se prefiere la que tenga el menor valor de MED.
 5. **Costo IGP más corto (Ruta de la "Papa Caliente"):** Se elige el punto de salida físicamente más cercano según el protocolo de enrutamiento interno (IGP) para deshacerse del paquete lo antes posible y evitar consumir recursos internos del AS. Esto suele generar que las rutas de ida y vuelta en Internet sean asimétricas.
-# Ingeniería de Tráfico en BGP
-Los operadores utilizan técnicas indirectas para influir en cómo entra y sale el tráfico de su red:
-
-- **Ingeniería de tráfico saliente:** Se controla fácilmente ajustando de forma directa la _Preferencia Local_ en los routers internos.
-- **Ingeniería de tráfico entrante:** Es más compleja porque no se puede obligar directamente a otra red autónoma a elegir una ruta. Se usan estrategias indirectas como el **AS path prepending** (inflar artificialmente el camino repitiendo varias veces el número de AS propio en los anuncios de ruta para que parezca más largo y menos atractivo) o la **división de prefijos** para aprovechar la coincidencia de prefijo más largo (_longest prefix match_).
+	
 
 [[6 Multidifusion en Internet]]
