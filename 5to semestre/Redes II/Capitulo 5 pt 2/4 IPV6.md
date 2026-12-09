@@ -98,12 +98,9 @@ Cuando un host necesita enviar un paquete a una dirección IP específica dentro
 3. **Encapsulamiento:** Una vez que el emisor recibe la MAC, puede encapsular el paquete IP en una trama Ethernet y enviarlo directamente al destino.
 
 # La Tabla ARP (Caché)
-
 Para evitar saturar la red con mensajes de difusión cada vez que se quiere enviar un dato, cada host mantiene una **Tabla ARP** en su memoria.
-
 - Esta tabla relaciona temporalmente las direcciones IP con sus correspondientes direcciones MAC.
 - Las entradas en esta tabla tienen un **tiempo de vida (TTL)** limitado (usualmente unos minutos) y expiran si no hay comunicación, obligando a realizar una nueva búsqueda ARP si se requiere contactar al equipo de nuevo.
-
 # Casos especiales y variantes
 
 - **Envío fuera de la red local:** Si el host destino no está en la misma subred, el emisor no realiza ARP por la IP del destino final. En su lugar, realiza ARP para obtener la dirección MAC de su **puerta de enlace predeterminada** (el router) y le envía el paquete a él para que lo encamine.
@@ -112,9 +109,7 @@ Para evitar saturar la red con mensajes de difusión cada vez que se quiere envi
 ## Protocolo DHCP 
 El **DHCP** (Dynamic Host Configuration Protocol o Protocolo de Configuración Dinámica de Host) es un protocolo de la capa de red diseñado para la **asignación automática y dinámica de direcciones IP** y otros parámetros de configuración a los dispositivos que se conectan a una red.
 # Propósito y necesidad
-
 Aunque es posible configurar manualmente la dirección IP de cada ordenador, este proceso es tedioso y propenso a errores en redes grandes. El DHCP soluciona esto permitiendo que una red tenga un servidor encargado de gestionar un **conjunto de direcciones IP** y asignarlas a los equipos a medida que estos se activan, recuperándolas cuando dejan de usarse.
-
 # Proceso de funcionamiento (4 pasos clave)
 
 Cuando un dispositivo (cliente) se conecta a la red y no tiene una dirección IP, inicia un intercambio de mensajes con el servidor DHCP:
