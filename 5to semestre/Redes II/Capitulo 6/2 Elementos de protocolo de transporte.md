@@ -2,7 +2,7 @@ Los servicios de esta capa se implementan mediante **protocolos de transporte** 
 #### A. Direccionamiento (TSAP y NSAP)
 En un enlace directo de capa de enlace, el destino del paquete es obvio. En cambio, en la capa de transporte se requiere **direccionamiento explícito**.
 - **NSAP (Network Service Access Point):** Es la dirección del host en la capa de red (por ejemplo, la dirección IP).
-- **TSAP (Transport Service Access Point):** Es el punto final específico dentro del host donde escucha un proceso (los conocidos **puertos** TCP/UDP). Los TSAPs permiten multiplexar la red para que múltiples aplicaciones independientes compartan de manera simultánea una única dirección IP.
+- **TSAP (Transport Service Access Point):** Es el punto final específico dentro del host donde escucha un proceso (los conocidos **puertos** TCP/UDP). 
 ##### El Proceso de Envío Paso a Paso (Anidamiento de Cabeceras)
 El viaje de un mensaje desde el origen hasta el destino se basa en el **anidamiento sucesivo de cabeceras** en el emisor y su posterior extracción en el receptor:
 ![[Pasted image 20260908094250.png|399]]
