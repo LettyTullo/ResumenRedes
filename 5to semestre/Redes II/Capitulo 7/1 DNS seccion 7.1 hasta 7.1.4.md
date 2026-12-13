@@ -12,7 +12,7 @@ Incluso en este nivel, existen **protocolos de apoyo** fundamentales que permite
 #### 7.1.2 El Proceso de Búsqueda DNS
 El proceso de resolución abarca la interacción entre tres componentes clave:
 
-1. **Stub Resolver:** Es un procedimiento de biblioteca de la pila del sistema operativo (como `gethostbyname`) invocado por la aplicación del usuario pasándole el nombre de dominio como parámetro.
+1. **Stub Resolver:** Es un procedimiento de biblioteca de la pila del sistema operativo invocado por la aplicación del usuario pasándole el nombre de dominio como parámetro.
 2. **Local Recursive Resolver (Resolver Local):** Es el servidor que recibe la consulta del _stub resolver_ y se encarga de gestionar la búsqueda completa a través de la jerarquía de la red hasta obtener la respuesta final.
 3. **Servidor de Nombres Autoritativo:** Es el servidor responsable de una porción específica de la jerarquía que almacena los registros reales y definitivos de esa zona. Por definición, su respuesta siempre es fidedigna y correcta.
 
