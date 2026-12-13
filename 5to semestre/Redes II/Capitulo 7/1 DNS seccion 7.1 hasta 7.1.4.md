@@ -46,7 +46,7 @@ El proceso de resolución abarca la interacción entre tres componentes clave:
 El espacio de nombres está organizado como una estructura jerárquica en árbol, análoga al sistema postal:
 
 - **Dominio Raíz:** Es el nodo superior del árbol y se representa formalmente por un punto (`.`).
-- **FQDN (_Fully Qualified Domain Name_):** Es el nombre de dominio completo que inicia con la máquina específica y recorre la jerarquía hasta concluir formalmente en el punto raíz (por ejemplo, `www.cs.uchicago.edu.`).
+- **FQDN (_Fully Qualified Domain Name_):** Es el nombre de dominio completo que inicia con la máquina específica y recorre la jerarquía hasta concluir formalmente en el punto raíz (por ejemplo, `www.cs.uchicago.e  du.`).
 - **Dominios de Nivel Superior (TLDs - _Top-Level Domains_):** Administrados a nivel global por la **ICANN**. Se dividen en dos categorías principales:
     1. **gTLDs (genéricos):** `.com`, `.edu`, `.org`, `.net`, `.gov`, `.biz`, entre otros.
     2. **ccTLDs (por país):** Códigos geográficos de dos letras basados en la norma ISO 3166 (ej. `.py`, `.us`, `.uk`, `.nl`).
