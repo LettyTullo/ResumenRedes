@@ -51,7 +51,7 @@ Al iniciar el agente de usuario, este presenta un **resumen formateado del conte
     - ❗ **Signo de exclamación:** Indica correo de alta prioridad/importancia definido por el remitente.
 - **Vista previa (_Preview_):** Muestra los primeros caracteres del cuerpo del mensaje para ayudar al usuario a decidir si desea abrirlo, ignorarlo o marcarlo directamente como _spam_.
 #### Disposición del Mensaje (_Message Disposition_)
-Una vez que el usuario lee un mensaje, el agente de usuario le permite realizar las siguientes acciones:
+Una vez que el usuario lee un mensaje, el agente de usuario le permite realizar las siguientes acciones:  
 1. **Borrar:** Elimina o traslada el mensaje a la papelera.
 2. **Responder / Reenviar:** Crea un nuevo mensaje pre-llenando las direcciones del remitente original o enviándolo a un tercero.
 3. **Archivar en carpetas:** Organiza los mensajes guardados en múltiples carpetas clasificadas por remitente, tema o categoría.
